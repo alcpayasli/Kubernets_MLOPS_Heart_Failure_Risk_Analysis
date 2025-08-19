@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-mysql
+spec:
+  selector:
+    app: heart-mysql # stable dns 
+  ports:
+    - protocol: TCP
+      port: 3306 # stable port
+      targetPort: 3306
+  clusterIP: None

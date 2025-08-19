@@ -1,0 +1,12 @@
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7
+autogluon.tabular==1.4.0
+catboost==1.2.8
+lightgbm==4.6.0
+fastai==2.7.19
+pydantic==2.11.7
+sqlmodel==0.0.16
+fasttransform==0.0.2
+xgboost==3.0.4
+mysql-connector-python

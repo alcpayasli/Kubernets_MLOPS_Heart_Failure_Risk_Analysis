@@ -1,0 +1,56 @@
+version: "3.8"
+services:
+  heart-mysql:
+    image: mysql:8
+    container_name: heart-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: heart_failure
+    ports:
+      - "3306:3306"
+    volumes:
+      - heart-mysql-data:/var/lib/mysql
+    networks:
+      - heart-net
+
+  heart-api:
+    build: ./api
+    container_name: heart-api
+    env_file:
+      - .env
+    depends_on:
+      - heart-mysql
+    ports:
+      - "8000:8000"
+    networks:
+      - heart-net
+
+  heart-ui:
+    build: ./ui
+    container_name: heart-ui
+    environment:
+      - API_URL=http://heart-api:8000/predict
+    depends_on:
+      - heart-api
+    ports:
+      - "8501:8501"
+    networks:
+      - heart-net
+
+  heart-nginx:
+    build: ./nginx
+    container_name: heart-nginx
+    depends_on:
+      - heart-api
+      - heart-ui
+    ports:
+      - "80:80"
+    networks:
+      - heart-net
+
+volumes:
+  heart-mysql-data:
+
+networks:
+  heart-net:
+    driver: bridge

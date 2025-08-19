@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-ui
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: heart-ui
+  template:
+    metadata:
+      labels:
+        app: heart-ui
+    spec:
+      containers:
+      - name: ui
+        image: alcpayasli/heart-ui:latest  # pushed image
+        env:
+        - name: API_URL
+          value: "http://heart-api:8000/predict"
+        ports:
+        - containerPort: 8501
